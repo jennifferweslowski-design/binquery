@@ -6,6 +6,14 @@ candidates for review. It does not assemble a timeline or export a finished edit
 Install from PyPI with `pip install binquery`, or from source (see 安裝 below).
 Docs are in Traditional Chinese.
 
+[![Ten clips. Which one has that close-up of the eyes?](docs/BinQuery-Cover-EN.jpg)](https://github.com/jennifferweslowski-design/binquery/releases/download/v0.3.1/BinQuery-Demo-EN.mp4)
+
+[Download the 36-second demo in English (MP4, 14 MB)](https://github.com/jennifferweslowski-design/binquery/releases/download/v0.3.1/BinQuery-Demo-EN.mp4)
+
+We searched ten AI-generated phoenix clips for `close-up awakening`.
+The second result had the eye shot we wanted. This replay uses the saved
+JSON rankings. We added thumbnails for the video. The CLI outputs a table and JSON.
+
 [Tried BinQuery? Share one sentence · 使用回饋](https://github.com/jennifferweslowski-design/binquery/issues/6)
 — Did the shortlist help? Where did you get stuck? Optional, public replies only.
 短名單有幫助嗎？在哪一步卡住了？留言自願且公開，請勿貼素材、路徑或個資。
