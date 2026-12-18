@@ -1,4 +1,4 @@
-# binquery v0.3.0
+# binquery v0.3.1
 
 **Describe a shot in one sentence; get back a ranked shortlist of clips from your own
 footage folder.** Local CLI, local ffmpeg, local OpenCLIP ViT-B-32. Search shortlists
@@ -48,9 +48,13 @@ Docs are in Traditional Chinese.
 
 ## 安裝
 
-```
+需要 Python 3.10 以上。以下指令適用於 macOS / Linux。
+
+```sh
 python3 -m venv .venv
-.venv/bin/pip install binquery
+source .venv/bin/activate
+python -m pip install binquery
+binquery check
 ```
 
 開發或從原始碼執行時，clone 本倉庫後改用 `.venv/bin/pip install -e .`。
@@ -58,7 +62,10 @@ python3 -m venv .venv
 
 PyPI 套件名是 `binquery`。
 
-還要本機有 `ffmpeg` / `ffprobe`。
+從 0.3.1 起，`binquery check` 會列出 Python 版本、PATH 中的 `ffmpeg` 和
+`ffprobe`，並檢查 Python 模組能否找到。缺項時會回傳 2。請安裝缺少的工具
+並確認 PATH，或在同一虛擬環境重新安裝套件。這一步不會下載模型或驗證模型推論。
+重開終端後，請在建立環境的目錄再次執行 `source .venv/bin/activate`。
 
 CPU。模型是 OpenCLIP ViT-B-32 / `laion2b_s34b_b79k`。權重快取：
 

@@ -3,7 +3,9 @@
 from __future__ import annotations
 
 import argparse
+import shutil
 import sys
+from importlib.util import find_spec
 from pathlib import Path
 
 from .intents import SPECS
@@ -13,6 +15,23 @@ from .split_local import (
     default_out_dir,
     run_split,
 )
+
+
+def cmd_check(_args: argparse.Namespace) -> int:
+    """Check discovery only, without importing ML libraries or fetching weights."""
+    print(f"Python {sys.version.split()[0]} ({sys.executable})")
+    missing = False
+    for tool in ("ffmpeg", "ffprobe"):
+        path = shutil.which(tool)
+        print(f"{tool}: {path or 'missing from PATH'}")
+        if not path:
+            missing = True
+    for module in ("open_clip", "torch", "numpy", "PIL", "cv2"):
+        found = find_spec(module) is not None
+        print(f"{module}: {'found' if found else 'missing'}")
+        if not found:
+            missing = True
+    return 2 if missing else 0
 
 
 def cmd_list(_args: argparse.Namespace) -> int:
@@ -120,6 +139,10 @@ def build_parser() -> argparse.ArgumentParser:
         description="Local CLIP shortlist. Optional time-grid split, then index, then doctor/query.",
     )
     sub = p.add_subparsers(dest="cmd", required=True)
+
+    sub.add_parser(
+        "check", help="locate ffmpeg, ffprobe and Python modules without downloading weights"
+    ).set_defaults(func=cmd_check)
 
     sp = sub.add_parser(
         "split",
