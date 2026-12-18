@@ -6,6 +6,10 @@ candidates for review. It does not assemble a timeline or export a finished edit
 Install from PyPI with `pip install binquery`, or from source (see 安裝 below).
 Docs are in Traditional Chinese.
 
+[Tried BinQuery? Share one sentence · 使用回饋](https://github.com/jennifferweslowski-design/binquery/issues/6)
+— Did the shortlist help? Where did you get stuck? Optional, public replies only.
+短名單有幫助嗎？在哪一步卡住了？留言自願且公開，請勿貼素材、路徑或個資。
+
 剪輯助理的痛是素材盒很大：想用一句意圖先縮成可看的排序短名單，而不是把整庫翻一遍。
 
 本機 CLI。對自己的影片資料夾建盒，再用一句意圖撈短名單 JSON。查詢只編碼句子，不重抽幀、不重算整庫。建盒用本機 ffmpeg + 本機 OpenCLIP。
