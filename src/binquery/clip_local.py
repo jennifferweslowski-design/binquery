@@ -4,10 +4,13 @@ from __future__ import annotations
 import json
 import os
 from pathlib import Path
+from typing import TYPE_CHECKING
 
 import numpy as np
-import torch
 from PIL import Image
+
+if TYPE_CHECKING:
+    import torch
 
 MODEL_NAME = "ViT-B-32"
 PRETRAINED = "laion2b_s34b_b79k"
@@ -59,6 +62,8 @@ class LocalCLIP:
         self.dim = int(getattr(visual, "output_dim", 512) or 512)
 
     def encode_images(self, paths: list[Path], batch: int = 16) -> np.ndarray:
+        import torch
+
         vecs: list[np.ndarray] = []
         with torch.no_grad():
             for i in range(0, len(paths), batch):
@@ -75,6 +80,8 @@ class LocalCLIP:
     def encode_texts(self, texts: list[str]) -> np.ndarray:
         if not texts:
             return np.zeros((0, self.dim), dtype=np.float32)
+        import torch
+
         with torch.no_grad():
             tok = self.tokenizer(texts)
             feat = _l2(self.model.encode_text(tok.to(DEVICE)))
