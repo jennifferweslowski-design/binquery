@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "binquery"
-version = "0.3.1"
-description = "Local CLI: index a video folder and shortlist clips by editing intent."
+version = "0.4.0"
+description = "Search footage by intent or trace a reference edit back to local source clips."
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]

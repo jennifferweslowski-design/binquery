@@ -1,10 +1,26 @@
-# binquery v0.3.1
+# BinQuery v0.4.0
 
-**Describe a shot in one sentence; get back a ranked shortlist of clips from your own
-footage folder.** Local CLI, local ffmpeg, local OpenCLIP ViT-B-32. Search shortlists
-candidates for review. It does not assemble a timeline or export a finished edit.
-Install from PyPI with `pip install binquery`, or from source (see 安裝 below).
-Docs are in Traditional Chinese.
+**Find the original shots behind a reference edit.** Drop a short cut and your
+source videos into the local desktop reviewer. Compare silent previews side by
+side, then export the windows you choose to a video-only OpenTimelineIO track.
+
+Install FFmpeg and ffprobe on PATH first. In a Python 3.10+ environment:
+
+```sh
+python -m pip install "binquery[gui]==0.4.0"
+binquery-gui
+```
+
+The desktop interface is in Simplified Chinese. No model download is required
+for reference matching. This is an experimental review tool. Check approximate
+source times before editing, especially for repeated shots, crops or speed changes.
+[Desktop controls and export limits](#local-review-desktop-optional-simplified-chinese)
+
+## Search by description
+
+The original CLI uses local OpenCLIP ViT-B-32 to rank clips by a short
+description. Install with `pip install binquery`. The demo below shows the
+earlier text-search workflow, not the desktop reviewer.
 
 [![Ten clips. Which one has that close-up of the eyes?](docs/BinQuery-Cover-EN.jpg)](https://github.com/jennifferweslowski-design/binquery/releases/download/v0.3.1/BinQuery-Demo-EN.mp4)
 
@@ -37,7 +53,7 @@ JSON rankings. We added thumbnails for the video. The CLI outputs a table and JS
 
 **它不是：**
 
-- 自動成片、自動剪預告、把結果貼進時間軸的工具
+- 自動成片、自動剪預告（trace 可另匯出待複核的 OTIO 片段）
 - Premiere 或任何 NLE 的替代或整合（盒不會從檔案還原 Premiere 順序）
 - 素材瀏覽器
 - highlight 偵測、依靜音切、YouTube／TikTok 自動 clip
@@ -265,7 +281,7 @@ The CSV includes absolute local paths and must be a new file.
 With FFmpeg and ffprobe on PATH, install from this checkout and launch:
 
 ```sh
-pip install -e '.[gui]'
+python -m pip install "binquery[gui]==0.4.0"
 binquery-gui
 ```
 
