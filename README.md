@@ -259,3 +259,20 @@ The search tries the full frame and an approximate 80% center crop at 0.8×,
 1× and 1.25×. Speed and crop are hints only. Static frames, repeated shots,
 cuts within a window, and other transformations can give incorrect results.
 The CSV includes absolute local paths and must be a new file.
+
+### Local review desktop (optional, Simplified Chinese)
+
+With FFmpeg and ffprobe on PATH, install from this checkout and launch:
+
+```sh
+pip install -e '.[gui]'
+binquery-gui
+```
+
+Drop one or more source videos or a folder on the left and one reference
+on the right. Click 开始检索, select a row to loop silent previews at 12 fps,
+and tick 保留 to include that window in a native-speed OTIO selects track.
+导出完整 CSV keeps all rows with a selected column. 导出已选 OTIO writes
+only checked review rows. Choose new filenames. Export before changing inputs
+or starting another search, which resets selections. The two previews decode
+independently and are not frame-locked. The same timing limitations as trace apply.

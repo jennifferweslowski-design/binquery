@@ -21,10 +21,12 @@ dependencies = [
 
 [project.optional-dependencies]
 timeline = ["opentimelineio>=0.17"]
+gui = ["PySide6-Essentials>=6.6", "opentimelineio>=0.17"]
 test = ["pytest>=8", "opentimelineio>=0.17"]
 
 [project.scripts]
 binquery = "binquery.cli:main"
+binquery-gui = "binquery.gui:main"
 
 [project.urls]
 Homepage = "https://github.com/jennifferweslowski-design/binquery"
