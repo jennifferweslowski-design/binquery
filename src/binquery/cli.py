@@ -17,6 +17,11 @@ from .split_local import (
 )
 
 
+def cmd_trace(args: argparse.Namespace) -> int:
+    from .trace import run
+    return run(args)
+
+
 def cmd_check(_args: argparse.Namespace) -> int:
     """Check discovery only, without importing ML libraries or fetching weights."""
     print(f"Python {sys.version.split()[0]} ({sys.executable})")
@@ -169,6 +174,12 @@ def build_parser() -> argparse.ArgumentParser:
         help="reencode libx264+aac for nearer-exact duration (local ffmpeg only)",
     )
     sp.set_defaults(func=cmd_split)
+
+    tr = sub.add_parser("trace", help="locate short references in one local source video")
+    tr.add_argument("--source", required=True)
+    tr.add_argument("--reference", required=True, nargs="+")
+    tr.add_argument("--out", required=True, help="new CSV file for review")
+    tr.set_defaults(func=cmd_trace)
 
     qq = sub.add_parser("query", help="shortlist 8-15 clips for an intent")
     qq.add_argument("--index", required=True, help="box root containing index/")

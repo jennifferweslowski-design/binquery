@@ -221,3 +221,23 @@ ffmpeg -f lavfi -i testsrc=duration=30:size=320x240:rate=25 \
 常見結果是 3 個檔、各約 10s（`-c copy` 切在 keyframe）。然後可 `index` 那個資料夾再 `doctor`。
 
 怎麼提 issue／PR 見 [CONTRIBUTING.md](https://github.com/jennifferweslowski-design/binquery/blob/main/CONTRIBUTING.md)。
+
+### Experimental local reference matching (source checkout)
+
+```sh
+binquery trace --source long.mp4 --reference cut.mp4 other-cut.mp4 --out matches.csv
+```
+
+Use one local source and one or more related edits, each at least one second long.
+This command needs FFmpeg and NumPy. It samples visual content at 10 fps in
+memory and does not use CLIP, audio, or a persistent index. Use short references.
+Work grows with the product of source and reference lengths.
+
+Each row covers up to one second of reference video. Times are approximate
+seconds from file start, with exclusive ends. Review the suggested source range
+and its surroundings before cutting. Scores below 0.90 give `unmatched`; tails
+under half a second give `too_short`. Similarity is not a probability.
+The search tries the full frame and an approximate 80% center crop at 0.8×,
+1× and 1.25×. Speed and crop are hints only. Static frames, repeated shots,
+cuts within a window, and other transformations can give incorrect results.
+The CSV includes absolute local paths and must be a new file.
