@@ -199,7 +199,8 @@ class Studio(QWidget):
             w.setEnabled(False)
         self.go.setText("取消检索")
         self.status.setText("正在解码并比对画面…")
-        self.proc.start(sys.executable, ["-m", "binquery", "trace", "--source",
+        prefix = [] if getattr(sys, "frozen", False) else ["-m", "binquery"]
+        self.proc.start(sys.executable, [*prefix, "trace", "--source",
                         *map(str, self.src.paths), "--reference", str(self.ref.paths[0]),
                         "--out", str(self.output)])
 

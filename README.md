@@ -276,3 +276,12 @@ and tick 保留 to include that window in a native-speed OTIO selects track.
 only checked review rows. Choose new filenames. Export before changing inputs
 or starting another search, which resets selections. The two previews decode
 independently and are not frame-locked. The same timing limitations as trace apply.
+
+### Local macOS application build
+
+Use a macOS environment with the GUI extra, PyInstaller, FFmpeg and ffprobe.
+Run `bash packaging/build-mac.sh "$PWD/local-build"` with a fresh output
+directory. The app includes the two binaries found on PATH. Check their
+architectures and licenses before redistribution. An Intel-only binary on
+Apple Silicon requires Rosetta. The local build uses ad hoc signing and is
+not notarized. Its bundled command-line worker supports the trace workflow.
