@@ -20,7 +20,8 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-test = ["pytest>=8"]
+timeline = ["opentimelineio>=0.17"]
+test = ["pytest>=8", "opentimelineio>=0.17"]
 
 [project.scripts]
 binquery = "binquery.cli:main"

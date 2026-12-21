@@ -176,7 +176,8 @@ def build_parser() -> argparse.ArgumentParser:
     sp.set_defaults(func=cmd_split)
 
     tr = sub.add_parser("trace", help="locate short references in one local source video")
-    tr.add_argument("--source", required=True)
+    tr.add_argument("--source", required=True, nargs="+", help="local files or folders")
+    tr.add_argument("--timeline", help="new .otio selects timeline (optional dependency)")
     tr.add_argument("--reference", required=True, nargs="+")
     tr.add_argument("--out", required=True, help="new CSV file for review")
     tr.set_defaults(func=cmd_trace)

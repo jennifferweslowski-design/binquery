@@ -228,7 +228,25 @@ ffmpeg -f lavfi -i testsrc=duration=30:size=320x240:rate=25 \
 binquery trace --source long.mp4 --reference cut.mp4 other-cut.mp4 --out matches.csv
 ```
 
-Use one local source and one or more related edits, each at least one second long.
+Pass one or more local files or folders after `--source`. Folders are scanned
+recursively for MOV, MP4, MKV and M4V. Keep references outside those folders.
+All videos must be at least one second long. The index lives in memory.
+
+For an optional video-only selects timeline, install the timeline extra and run
+
+```sh
+pip install -e '.[timeline]'
+binquery trace --source shots/ take.mov --reference edit.mp4 --out check.csv --timeline check.otio
+```
+
+Use zero-based constant-frame-rate sources with a reported video duration.
+The exporter checks nominal rates only. It cannot reliably detect all VFR
+media or compensate for embedded source timecode. Keep the source paths
+unchanged. The OTIO track appends review windows at native speed without
+audio, gaps or retiming. Inspect cut points in your editor. Non-unique
+matches are checked against nearby frames. Unresolved `ambiguous` windows
+and all other non-review rows are omitted. Both output files must be new.
+
 This command needs FFmpeg and NumPy. It samples visual content at 10 fps in
 memory and does not use CLIP, audio, or a persistent index. Use short references.
 Work grows with the product of source and reference lengths.
