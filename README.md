@@ -16,6 +16,11 @@ for reference matching. This is an experimental review tool. Check approximate
 source times before editing, especially for repeated shots, crops or speed changes.
 [Desktop controls and export limits](#local-review-desktop-optional-simplified-chinese)
 
+**Comparing two cuts on a Mac?** [Try ShotDesk’s interactive frame comparison](https://jennifferweslowski-design.github.io/shotdesk/).
+The [ShotDesk 0.6 Mac preview](https://github.com/jennifferweslowski-design/shotdesk/releases/tag/v0.6)
+uses BinQuery to trace edits, reuse a local source index and review uncertain matches.
+Apple silicon, Simplified Chinese interface, no Apple notarization.
+
 ## Search by description
 
 The original CLI uses local OpenCLIP ViT-B-32 to rank clips by a short
